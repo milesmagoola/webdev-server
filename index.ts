@@ -8,10 +8,12 @@ import CourseRoutes from "./Kambaz/Courses/routes";
 import ModuleRoutes from "./Kambaz/Modules/routes";
 import Lab5 from "./Lab5";
 import Hello from "./Hello";
+import AssignmentRoutes from "./Kambaz/Assignments/routes";
+import Lab6 from "./Lab6";
 
 const CONNECTION_STRING =
   process.env.DATABASE_CONNECTION_STRING || "mongodb://127.0.0.1:27017/kambaz";
-await mongoose.connect(CONNECTION_STRING);
+await mongoose.connect(CONNECTION_STRING, { serverSelectionTimeoutMS: 5000 });
 
 const app = express();
 const isProd = process.env.SERVER_ENV !== "development";
@@ -36,6 +38,8 @@ UserRoutes(app);
 CourseRoutes(app);
 ModuleRoutes(app);
 Lab5(app);
+AssignmentRoutes(app);
+Lab6(app);
 Hello(app);
 
 app.listen(process.env.PORT || 4000);

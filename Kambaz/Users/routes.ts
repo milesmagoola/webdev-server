@@ -3,17 +3,6 @@ import UsersDao from "./dao";
 export default function UserRoutes(app) {
   const dao = UsersDao();
 
-  const signup = async (req, res) => {
-    const existing = await dao.findUserByUsername(req.body.username);
-    if (existing) {
-      res.status(400).json({ message: "Username already taken" });
-      return;
-    }
-    const currentUser = await dao.createUser(req.body);
-    req.session["currentUser"] = currentUser;
-    res.json(currentUser);
-  };
-
   const signin = async (req, res) => {
     const { username, password } = req.body;
     const currentUser = await dao.findUserByCredentials(username, password);
@@ -81,7 +70,6 @@ export default function UserRoutes(app) {
     res.json(user);
   };
 
-  app.post("/api/users/signup", signup);
   app.post("/api/users/signin", signin);
   app.post("/api/users/signout", signout);
   app.post("/api/users/profile", profile);
