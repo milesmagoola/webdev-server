@@ -6,12 +6,16 @@ import mongoose from "mongoose";
 import UserRoutes from "./Kambaz/Users/routes";
 import CourseRoutes from "./Kambaz/Courses/routes";
 import ModuleRoutes from "./Kambaz/Modules/routes";
+import Lab5 from "./Lab5";
+import Hello from "./Hello";
 
 const CONNECTION_STRING =
   process.env.DATABASE_CONNECTION_STRING || "mongodb://127.0.0.1:27017/kambaz";
 await mongoose.connect(CONNECTION_STRING);
 
 const app = express();
+const isProd = process.env.SERVER_ENV !== "development";
+if (isProd) app.set("trust proxy", 1);
 app.use(
   cors({
     credentials: true,
@@ -23,6 +27,7 @@ app.use(
     secret: process.env.SESSION_SECRET || "kambaz",
     resave: false,
     saveUninitialized: false,
+    cookie: isProd ? { sameSite: "none", secure: true } : undefined,
   }),
 );
 app.use(express.json());
@@ -30,5 +35,7 @@ app.use(express.json());
 UserRoutes(app);
 CourseRoutes(app);
 ModuleRoutes(app);
+Lab5(app);
+Hello(app);
 
 app.listen(process.env.PORT || 4000);
